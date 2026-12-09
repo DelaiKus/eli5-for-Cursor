@@ -2,6 +2,12 @@
 
 A Cursor Agent Skill that turns any topic into **one self-contained HTML page**: big custom SVG drawings, very few words, opened in the browser.
 
+## Why this exists
+
+- The original /eli5 skill (Claude Code) is a single line. Its good look comes from the design guidance that Claude's artifact publishing service supplies, so in Cursor the same skill gives plain, weak pages.
+- This version puts that guidance into the skill itself: how to find one idea, how to draw real-looking SVG parts, colour, type, phone and dark layouts, and what to leave out.
+- Cursor can't publish a page, so the skill saves one local HTML file, checks it once at laptop and phone widths, and opens it in the browser.
+
 Inspired by “explain like I’m five” — but as a **design-studio picture explainer**, not a wall of text.
 
 ```
