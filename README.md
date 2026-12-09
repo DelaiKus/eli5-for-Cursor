@@ -76,6 +76,11 @@ README.md
 - Output quality depends on the model; stronger models generally draw cleaner SVGs and respect the layout rules more carefully.
 - Do not put this under `~/.cursor/skills-cursor/` — that folder is reserved for Cursor’s built-in skills.
 
+## Credits
+
+Based on the [eli5](https://github.com/anthropics/claude-plugins-community/tree/06ec7b6a0a82bdc4bec44bd82d4368c42f20d7c1/eli5) skill by Thariq Shihipar
+(anthropics/claude-plugins-community, MIT). This version rewrites it for Cursor and adds design and layout rules.
+
 ## License
 
 MIT (skill text and example page). Use and adapt freely.
