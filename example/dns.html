@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Как работает DNS</title>
+<title>How DNS works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
@@ -122,14 +122,14 @@ p{margin:0}
 
 <header class="band">
   <div class="wrap">
-    <h1>DNS превращает имя сайта в адрес</h1>
-    <p class="lead">Компьютеры находят друг друга по числам, а DNS переводит в числа названия сайтов.</p>
+    <h1>DNS turns a site name into an address</h1>
+    <p class="lead">Computers find each other by numbers. DNS turns website names into those numbers.</p>
   </div>
 </header>
 
 <section class="band alt">
   <div class="wrap">
-    <svg class="w" viewBox="0 0 1200 500" role="img" aria-label="Браузер спрашивает резолвера, резолвер по очереди спрашивает корневой сервер, сервер .com и сервер example.com">
+    <svg class="w" viewBox="0 0 1200 500" role="img" aria-label="The browser asks the resolver; the resolver asks root, .com, then example.com in turn">
       <g fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M246 241H374"/>
         <path d="M576 241H680M680 81V401M680 81H792M680 241H792M680 401H792"/>
@@ -140,14 +140,14 @@ p{margin:0}
       <use href="#srv" transform="translate(800 10) scale(.8)"/>
       <use href="#srv" transform="translate(800 170) scale(.8)"/>
       <use href="#srv" transform="translate(800 330) scale(.8)"/>
-      <text x="140" y="368" text-anchor="middle">твой браузер</text>
-      <text x="475" y="368" text-anchor="middle">резолвер провайдера</text>
-      <text x="924" y="89">корневой сервер</text>
-      <text x="924" y="249">сервер .com</text>
+      <text x="140" y="368" text-anchor="middle">your browser</text>
+      <text x="475" y="368" text-anchor="middle">ISP resolver</text>
+      <text x="924" y="89">root server</text>
+      <text x="924" y="249">.com server</text>
       <text x="924" y="409">example.com</text>
     </svg>
 
-    <svg class="m" viewBox="0 0 360 560" role="img" aria-label="Браузер спрашивает резолвера, резолвер по очереди спрашивает корневой сервер, сервер .com и сервер example.com">
+    <svg class="m" viewBox="0 0 360 560" role="img" aria-label="The browser asks the resolver; the resolver asks root, .com, then example.com in turn">
       <g fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M120 138V202"/>
         <path d="M120 312V345M63 345H297M63 345V382M180 345V382M297 345V382"/>
@@ -158,9 +158,9 @@ p{margin:0}
       <use href="#srv" transform="translate(24 390) scale(.6)"/>
       <use href="#srv" transform="translate(141 390) scale(.6)"/>
       <use href="#srv" transform="translate(258 390) scale(.6)"/>
-      <text x="212" y="70">браузер</text>
-      <text x="212" y="257">резолвер</text>
-      <text x="63" y="530" text-anchor="middle">корень</text>
+      <text x="212" y="70">browser</text>
+      <text x="212" y="257">resolver</text>
+      <text x="63" y="530" text-anchor="middle">root</text>
       <text x="180" y="530" text-anchor="middle">.com</text>
       <text x="297" y="530" text-anchor="middle">example.com</text>
     </svg>
@@ -171,21 +171,21 @@ p{margin:0}
   <section class="band">
     <div class="wrap step">
       <div class="pic">
-        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Браузер отправляет вопрос резолверу">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="The browser sends a question to the resolver">
           <path d="M162 120H318" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
           <polygon points="314,111 314,129 327,120" fill="var(--ink)"/>
           <use href="#pkt" transform="translate(238 120)"/>
           <use href="#laptop" transform="translate(18 85) scale(.7)"/>
           <use href="#res" transform="translate(329 75) scale(.7)"/>
           <text x="238" y="86" text-anchor="middle">example.com?</text>
-          <text x="88" y="222" text-anchor="middle">браузер</text>
-          <text x="395" y="222" text-anchor="middle">резолвер</text>
-          <text x="395" y="250" text-anchor="middle">кэш: пусто</text>
+          <text x="88" y="222" text-anchor="middle">browser</text>
+          <text x="395" y="222" text-anchor="middle">resolver</text>
+          <text x="395" y="250" text-anchor="middle">cache: empty</text>
         </svg>
       </div>
       <div class="tx">
-        <h2>Браузер спрашивает резолвера</h2>
-        <p>Это помощник провайдера. Он смотрит в свою записную книжку (кэш), но адреса там пока нет.</p>
+        <h2>The browser asks the resolver</h2>
+        <p>That is your ISP’s helper. It checks its notebook (cache), but the address is not there yet.</p>
       </div>
     </div>
   </section>
@@ -193,22 +193,22 @@ p{margin:0}
   <section class="band alt">
     <div class="wrap step rev">
       <div class="pic">
-        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Резолвер спрашивает корневой сервер и получает адрес сервера .com">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="The resolver asks the root server and gets the .com server address">
           <path d="M168 120H352" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
           <polygon points="354,111 354,129 367,120" fill="var(--ink)"/>
           <polygon points="166,111 166,129 153,120" fill="var(--ink)"/>
           <use href="#pkt" transform="translate(261 120)"/>
           <use href="#res" transform="translate(18 75) scale(.7)"/>
           <use href="#srv" transform="translate(371 58) scale(.7)"/>
-          <text x="261" y="86" text-anchor="middle">кто знает .com?</text>
-          <text x="261" y="166" text-anchor="middle">вот сервер .com</text>
-          <text x="85" y="222" text-anchor="middle">резолвер</text>
-          <text x="416" y="222" text-anchor="middle">корень</text>
+          <text x="261" y="86" text-anchor="middle">who knows .com?</text>
+          <text x="261" y="166" text-anchor="middle">here is the .com server</text>
+          <text x="85" y="222" text-anchor="middle">resolver</text>
+          <text x="416" y="222" text-anchor="middle">root</text>
         </svg>
       </div>
       <div class="tx">
-        <h2>Корень знает, где искать .com</h2>
-        <p>Корневой сервер не знает адрес сайта, но называет того, кто отвечает за .com.</p>
+        <h2>The root knows where to find .com</h2>
+        <p>The root server does not know the site address, but it names who is in charge of .com.</p>
       </div>
     </div>
   </section>
@@ -216,22 +216,22 @@ p{margin:0}
   <section class="band">
     <div class="wrap step">
       <div class="pic">
-        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Резолвер спрашивает сервер .com и получает адрес сервера сайта">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="The resolver asks the .com server and gets the site server address">
           <path d="M168 120H352" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
           <polygon points="354,111 354,129 367,120" fill="var(--ink)"/>
           <polygon points="166,111 166,129 153,120" fill="var(--ink)"/>
           <use href="#pkt" transform="translate(261 120)"/>
           <use href="#res" transform="translate(18 75) scale(.7)"/>
           <use href="#srv" transform="translate(371 58) scale(.7)"/>
-          <text x="261" y="86" text-anchor="middle">где example.com?</text>
-          <text x="261" y="166" text-anchor="middle">вот сервер сайта</text>
-          <text x="85" y="222" text-anchor="middle">резолвер</text>
+          <text x="261" y="86" text-anchor="middle">where is example.com?</text>
+          <text x="261" y="166" text-anchor="middle">here is the site server</text>
+          <text x="85" y="222" text-anchor="middle">resolver</text>
           <text x="416" y="222" text-anchor="middle">.com</text>
         </svg>
       </div>
       <div class="tx">
-        <h2>Сервер .com знает, кто хранит example.com</h2>
-        <p>Адреса он тоже не знает, зато называет сервер, где записан этот сайт.</p>
+        <h2>The .com server knows who holds example.com</h2>
+        <p>It does not know the address either, but it names the server that stores this site.</p>
       </div>
     </div>
   </section>
@@ -239,7 +239,7 @@ p{margin:0}
   <section class="band alt">
     <div class="wrap step rev">
       <div class="pic">
-        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Сервер сайта отдаёт адрес, он едет через резолвер к браузеру">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Site server returns the address; it travels via the resolver to the browser">
           <path d="M118 140H162M286 140H338" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
           <polygon points="162,134 162,146 172,140" fill="var(--ink)"/>
           <polygon points="338,134 338,146 348,140" fill="var(--ink)"/>
@@ -251,14 +251,14 @@ p{margin:0}
           <rect x="143" y="14" width="170" height="40" rx="10" fill="var(--accent)"/>
           <text x="228" y="40" text-anchor="middle" style="fill:#111214;stroke:none;font-weight:700">93.184.216.34</text>
           <text x="76" y="222" text-anchor="middle">example.com</text>
-          <text x="228" y="222" text-anchor="middle">резолвер</text>
-          <text x="406" y="222" text-anchor="middle">браузер</text>
-          <text x="228" y="250" text-anchor="middle">кэш: запомнил</text>
+          <text x="228" y="222" text-anchor="middle">resolver</text>
+          <text x="406" y="222" text-anchor="middle">browser</text>
+          <text x="228" y="250" text-anchor="middle">cache: remembered</text>
         </svg>
       </div>
       <div class="tx">
-        <h2>Сервер сайта называет адрес</h2>
-        <p>Резолвер несёт его браузеру и записывает в книжку: в следующий раз ответит сразу.</p>
+        <h2>The site server names the address</h2>
+        <p>The resolver brings it to the browser and writes it down: next time it can answer at once.</p>
       </div>
     </div>
   </section>
@@ -266,7 +266,7 @@ p{margin:0}
 
 <footer class="band end">
   <div class="wrap">
-    <p>DNS — справочник интернета: ты называешь имя, он находит адрес.</p>
+    <p>DNS is the internet’s phone book: you say a name, it finds an address.</p>
   </div>
 </footer>
 
