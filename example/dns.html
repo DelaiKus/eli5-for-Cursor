@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как работает DNS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a grey instrument panel; ink-dark devices, one orange packet that carries the question.
+   PICTURE: each device is drawn once in <defs> and stamped with <use>; light from the left, shadow side on the right.
+   COLOUR: Instrument. Ground #e9eaec (night #141517), ink #111214, orange #ff4f00 only for what moves.
+   TYPE: Geist 700 for titles, Geist for text; sizes 56 / 26 / 17 / 14.
+   LAYOUT: full-width bands, 1200px wrap, wide picture under the title, steps alternate sides, phones get a tall picture. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);
+  --bg2:light-dark(#d9dbdf,#1d1f23);
+  --ink:light-dark(#111214,#e9eaec);
+  --accent:#ff4f00;
+  --body:light-dark(#2b2d33,#454953);
+  --body2:light-dark(#1a1b1f,#31343b);
+  --slot:light-dark(#0f1013,#1e2026);
+  --hi:light-dark(#5a5e69,#6e7381);
+  --lit:light-dark(#8a8f9b,#a3a8b4);
+  --panel:light-dark(#f4f5f6,#dfe2e7);
+  --mid:light-dark(#a9adb5,#4a4e57);
+  --gsh:light-dark(#c3c6cc,#0f1012);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{--bg:var(--bg2);background:var(--bg2)}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.d{position:absolute;width:0;height:0}
+h1{margin:0 0 16px;font-weight:700;font-size:clamp(36px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0 0 10px;font-weight:700;font-size:clamp(22px,2.4vw,26px);line-height:1.2;text-wrap:balance}
+p{margin:0}
+.lead{font-size:clamp(20px,2.2vw,22px);line-height:1.4;max-width:46ch}
+.w text{font-size:24px}
+.m text{font-size:17px}
+.s text{font-size:20px}
+.m{display:none;max-width:420px;margin:0 auto}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);align-items:center}
+.rev .pic{order:2}
+.pic svg{max-width:540px}
+.tx p{max-width:38ch}
+.end{background:var(--accent);color:#111214}
+.end p{font-size:26px;font-weight:700;line-height:1.25;max-width:32ch;text-wrap:balance}
+@media (max-width:719px){.w{display:none}.m{display:block}}
+@media (max-width:599px){.step{grid-template-columns:1fr}.rev .pic{order:0}.end p{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg class="d" aria-hidden="true">
+<defs>
+  <clipPath id="lc"><rect x="25" width="150" height="100" rx="9"/></clipPath>
+  <clipPath id="sc"><rect width="130" height="178" rx="12"/></clipPath>
+  <clipPath id="rc"><rect y="10" width="190" height="108" rx="14"/></clipPath>
+  <clipPath id="pc"><rect x="-17" y="-12" width="34" height="24" rx="5"/></clipPath>
+
+  <g id="laptop">
+    <ellipse cx="100" cy="131" rx="108" ry="7" fill="var(--gsh)"/>
+    <rect x="25" width="150" height="100" rx="9" fill="var(--body)"/>
+    <g clip-path="url(#lc)">
+      <rect x="135" width="40" height="100" fill="var(--body2)"/>
+      <rect x="25" width="150" height="3" fill="var(--hi)"/>
+    </g>
+    <rect x="34" y="9" width="132" height="82" rx="4" fill="var(--panel)"/>
+    <rect x="34" y="9" width="132" height="16" rx="4" fill="var(--mid)"/>
+    <rect x="44" y="13" width="86" height="8" rx="4" fill="var(--panel)"/>
+    <path d="M5 104H195L186 124Q185 128 179 128H21Q15 128 14 124Z" fill="var(--body)"/>
+    <path d="M110 104H195L186 124Q185 128 179 128H110Z" fill="var(--body2)"/>
+    <path d="M5 104H195L194 108H6Z" fill="var(--hi)"/>
+    <rect x="80" y="104" width="40" height="6" rx="3" fill="var(--body2)"/>
+  </g>
+
+  <g id="srv">
+    <ellipse cx="65" cy="184" rx="72" ry="8" fill="var(--gsh)"/>
+    <rect width="130" height="178" rx="12" fill="var(--body)"/>
+    <g clip-path="url(#sc)">
+      <rect x="92" width="38" height="178" fill="var(--body2)"/>
+      <rect width="130" height="4" fill="var(--hi)"/>
+    </g>
+    <g id="sl">
+      <rect x="14" y="16" width="102" height="40" rx="7" fill="var(--slot)"/>
+      <circle cx="31" cy="36" r="6" fill="var(--lit)"/>
+      <rect x="48" y="28" width="56" height="5" rx="2.5" fill="var(--hi)"/>
+      <rect x="48" y="39" width="56" height="5" rx="2.5" fill="var(--hi)"/>
+    </g>
+    <use href="#sl" y="54"/>
+    <use href="#sl" y="108"/>
+  </g>
+
+  <g id="res">
+    <ellipse cx="95" cy="124" rx="102" ry="7" fill="var(--gsh)"/>
+    <rect y="10" width="190" height="108" rx="14" fill="var(--body)"/>
+    <g clip-path="url(#rc)">
+      <rect x="140" y="10" width="50" height="108" fill="var(--body2)"/>
+      <rect y="10" width="190" height="4" fill="var(--hi)"/>
+    </g>
+    <g id="rw">
+      <rect x="16" y="26" width="158" height="36" rx="7" fill="var(--slot)"/>
+      <circle cx="33" cy="44" r="6" fill="var(--lit)"/>
+      <rect x="50" y="36" width="110" height="5" rx="2.5" fill="var(--hi)"/>
+      <rect x="50" y="47" width="110" height="5" rx="2.5" fill="var(--hi)"/>
+    </g>
+    <use href="#rw" y="46"/>
+  </g>
+
+  <g id="pkt">
+    <rect x="-17" y="-12" width="34" height="24" rx="5" fill="var(--accent)"/>
+    <path clip-path="url(#pc)" d="M-17-12H17L0 3Z" fill="#c93f00"/>
+  </g>
+</defs>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <h1>DNS превращает имя сайта в адрес</h1>
+    <p class="lead">Компьютеры находят друг друга по числам, а DNS переводит в числа названия сайтов.</p>
+  </div>
+</header>
+
+<section class="band alt">
+  <div class="wrap">
+    <svg class="w" viewBox="0 0 1200 500" role="img" aria-label="Браузер спрашивает резолвера, резолвер по очереди спрашивает корневой сервер, сервер .com и сервер example.com">
+      <g fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M246 241H374"/>
+        <path d="M576 241H680M680 81V401M680 81H792M680 241H792M680 401H792"/>
+      </g>
+      <use id="pw" href="#pkt" transform="translate(300 241)"/>
+      <use href="#laptop" transform="translate(40 191)"/>
+      <use href="#res" transform="translate(380 177)"/>
+      <use href="#srv" transform="translate(800 10) scale(.8)"/>
+      <use href="#srv" transform="translate(800 170) scale(.8)"/>
+      <use href="#srv" transform="translate(800 330) scale(.8)"/>
+      <text x="140" y="368" text-anchor="middle">твой браузер</text>
+      <text x="475" y="368" text-anchor="middle">резолвер провайдера</text>
+      <text x="924" y="89">корневой сервер</text>
+      <text x="924" y="249">сервер .com</text>
+      <text x="924" y="409">example.com</text>
+    </svg>
+
+    <svg class="m" viewBox="0 0 360 560" role="img" aria-label="Браузер спрашивает резолвера, резолвер по очереди спрашивает корневой сервер, сервер .com и сервер example.com">
+      <g fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M120 138V202"/>
+        <path d="M120 312V345M63 345H297M63 345V382M180 345V382M297 345V382"/>
+      </g>
+      <use id="pm" href="#pkt" transform="translate(120 160)"/>
+      <use href="#laptop" transform="translate(40 20) scale(.8)"/>
+      <use href="#res" transform="translate(44 200) scale(.8)"/>
+      <use href="#srv" transform="translate(24 390) scale(.6)"/>
+      <use href="#srv" transform="translate(141 390) scale(.6)"/>
+      <use href="#srv" transform="translate(258 390) scale(.6)"/>
+      <text x="212" y="70">браузер</text>
+      <text x="212" y="257">резолвер</text>
+      <text x="63" y="530" text-anchor="middle">корень</text>
+      <text x="180" y="530" text-anchor="middle">.com</text>
+      <text x="297" y="530" text-anchor="middle">example.com</text>
+    </svg>
+  </div>
+</section>
+
+<main>
+  <section class="band">
+    <div class="wrap step">
+      <div class="pic">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Браузер отправляет вопрос резолверу">
+          <path d="M162 120H318" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="314,111 314,129 327,120" fill="var(--ink)"/>
+          <use href="#pkt" transform="translate(238 120)"/>
+          <use href="#laptop" transform="translate(18 85) scale(.7)"/>
+          <use href="#res" transform="translate(329 75) scale(.7)"/>
+          <text x="238" y="86" text-anchor="middle">example.com?</text>
+          <text x="88" y="222" text-anchor="middle">браузер</text>
+          <text x="395" y="222" text-anchor="middle">резолвер</text>
+          <text x="395" y="250" text-anchor="middle">кэш: пусто</text>
+        </svg>
+      </div>
+      <div class="tx">
+        <h2>Браузер спрашивает резолвера</h2>
+        <p>Это помощник провайдера. Он смотрит в свою записную книжку (кэш), но адреса там пока нет.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap step rev">
+      <div class="pic">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Резолвер спрашивает корневой сервер и получает адрес сервера .com">
+          <path d="M168 120H352" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="354,111 354,129 367,120" fill="var(--ink)"/>
+          <polygon points="166,111 166,129 153,120" fill="var(--ink)"/>
+          <use href="#pkt" transform="translate(261 120)"/>
+          <use href="#res" transform="translate(18 75) scale(.7)"/>
+          <use href="#srv" transform="translate(371 58) scale(.7)"/>
+          <text x="261" y="86" text-anchor="middle">кто знает .com?</text>
+          <text x="261" y="166" text-anchor="middle">вот сервер .com</text>
+          <text x="85" y="222" text-anchor="middle">резолвер</text>
+          <text x="416" y="222" text-anchor="middle">корень</text>
+        </svg>
+      </div>
+      <div class="tx">
+        <h2>Корень знает, где искать .com</h2>
+        <p>Корневой сервер не знает адрес сайта, но называет того, кто отвечает за .com.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap step">
+      <div class="pic">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Резолвер спрашивает сервер .com и получает адрес сервера сайта">
+          <path d="M168 120H352" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="354,111 354,129 367,120" fill="var(--ink)"/>
+          <polygon points="166,111 166,129 153,120" fill="var(--ink)"/>
+          <use href="#pkt" transform="translate(261 120)"/>
+          <use href="#res" transform="translate(18 75) scale(.7)"/>
+          <use href="#srv" transform="translate(371 58) scale(.7)"/>
+          <text x="261" y="86" text-anchor="middle">где example.com?</text>
+          <text x="261" y="166" text-anchor="middle">вот сервер сайта</text>
+          <text x="85" y="222" text-anchor="middle">резолвер</text>
+          <text x="416" y="222" text-anchor="middle">.com</text>
+        </svg>
+      </div>
+      <div class="tx">
+        <h2>Сервер .com знает, кто хранит example.com</h2>
+        <p>Адреса он тоже не знает, зато называет сервер, где записан этот сайт.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap step rev">
+      <div class="pic">
+        <svg class="s" viewBox="0 0 480 290" role="img" aria-label="Сервер сайта отдаёт адрес, он едет через резолвер к браузеру">
+          <path d="M118 140H162M286 140H338" fill="none" stroke="var(--mid)" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="162,134 162,146 172,140" fill="var(--ink)"/>
+          <polygon points="338,134 338,146 348,140" fill="var(--ink)"/>
+          <use href="#pkt" transform="translate(138 140)"/>
+          <use href="#pkt" transform="translate(308 140)"/>
+          <use href="#srv" transform="translate(40 91) scale(.55)"/>
+          <use href="#res" transform="translate(176 105) scale(.55)"/>
+          <use href="#laptop" transform="translate(352 112) scale(.55)"/>
+          <rect x="143" y="14" width="170" height="40" rx="10" fill="var(--accent)"/>
+          <text x="228" y="40" text-anchor="middle" style="fill:#111214;stroke:none;font-weight:700">93.184.216.34</text>
+          <text x="76" y="222" text-anchor="middle">example.com</text>
+          <text x="228" y="222" text-anchor="middle">резолвер</text>
+          <text x="406" y="222" text-anchor="middle">браузер</text>
+          <text x="228" y="250" text-anchor="middle">кэш: запомнил</text>
+        </svg>
+      </div>
+      <div class="tx">
+        <h2>Сервер сайта называет адрес</h2>
+        <p>Резолвер несёт его браузеру и записывает в книжку: в следующий раз ответит сразу.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band end">
+  <div class="wrap">
+    <p>DNS — справочник интернета: ты называешь имя, он находит адрес.</p>
+  </div>
+</footer>
+
+<script>
+{
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const mk = (id, pts) => {
+      const L = [0];
+      for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      return {el: document.getElementById(id), pts, L, T: L[L.length - 1]};
+    };
+    const put = (p, d) => {
+      let i = 1;
+      while (i < p.L.length - 1 && p.L[i] < d) i++;
+      const k = (d - p.L[i - 1]) / ((p.L[i] - p.L[i - 1]) || 1), a = p.pts[i - 1], b = p.pts[i];
+      p.el.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * k} ${a[1] + (b[1] - a[1]) * k})`);
+    };
+    const ps = [
+      mk('pw', [[300,241],[680,241],[680,81],[790,81],[680,81],[680,241],[790,241],[680,241],[680,401],[790,401],[680,401],[680,241],[300,241]]),
+      mk('pm', [[120,160],[120,345],[63,345],[63,382],[63,345],[180,345],[180,382],[180,345],[297,345],[297,382],[297,345],[120,345],[120,160]])
+    ];
+    let t0;
+    const tick = t => {
+      t0 ??= t;
+      const d = (t - t0) / 1000 * 150;
+      ps.forEach(p => put(p, d % p.T));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,2 +1,81 @@
-# eli5-for-Cursor
-Adoption of /eli5 skill for Cursor
+# eli5 for Cursor
+
+A Cursor Agent Skill that turns any topic into **one self-contained HTML page**: big custom SVG drawings, very few words, opened in the browser.
+
+Inspired by “explain like I’m five” — but as a **design-studio picture explainer**, not a wall of text.
+
+```
+/eli5 how does DNS work
+/eli5 как устроен наш Telegram ↔ Cursor бот
+```
+
+## What you get
+
+- One HTML file with inline CSS and hand-drawn SVG (no emoji icons, no stock clip-art)
+- A first-screen mechanism drawing + 3–5 illustrated steps
+- Light/dark via `light-dark()`, mobile-friendly layout
+- Page written in the user’s language
+
+Example (DNS):
+
+| Desktop (light) | Phone (dark) |
+|-----------------|--------------|
+| ![DNS desktop](example/dns-laptop-light.png) | ![DNS phone](example/dns-phone-dark.png) |
+
+Open [`example/dns.html`](example/dns.html) locally to see the full page.
+
+## Install in Cursor
+
+### Option A — personal skill (recommended)
+
+```bash
+mkdir -p ~/.cursor/skills/eli5
+curl -fsSL https://raw.githubusercontent.com/DelaiKus/eli5-for-Cursor/main/skills/eli5/SKILL.md \
+  -o ~/.cursor/skills/eli5/SKILL.md
+```
+
+Or clone and copy:
+
+```bash
+git clone https://github.com/DelaiKus/eli5-for-Cursor.git
+mkdir -p ~/.cursor/skills/eli5
+cp eli5-for-Cursor/skills/eli5/SKILL.md ~/.cursor/skills/eli5/SKILL.md
+```
+
+Restart Cursor / start a new agent chat so the skill is picked up.
+
+### Option B — project skill
+
+```bash
+mkdir -p .cursor/skills/eli5
+cp path/to/eli5-for-Cursor/skills/eli5/SKILL.md .cursor/skills/eli5/SKILL.md
+```
+
+Shared with anyone who opens that repo in Cursor.
+
+## Usage
+
+In Agent chat:
+
+- `/eli5 <topic>`
+- or: “explain like I’m five with a picture page: …”
+
+The agent should follow [`skills/eli5/SKILL.md`](skills/eli5/SKILL.md): think about the mechanism, draw SVG, save under `eli5/<slug>.html` in the workspace, spot-check at desktop and phone widths, then open the file.
+
+## Repo layout
+
+```
+skills/eli5/SKILL.md   # the Cursor skill
+example/               # sample DNS explainer + screenshots
+README.md
+```
+
+## Notes
+
+- This is a **skill** (instructions for the agent), not an npm package or CLI.
+- Output quality depends on the model; stronger models generally draw cleaner SVGs and respect the layout rules more carefully.
+- Do not put this under `~/.cursor/skills-cursor/` — that folder is reserved for Cursor’s built-in skills.
+
+## License
+
+MIT (skill text and example page). Use and adapt freely.
