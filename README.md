@@ -12,7 +12,6 @@ Inspired by “explain like I’m five” — but as a **design-studio picture e
 
 ```
 /eli5 how does DNS work
-/eli5 how does a Telegram ↔ Cursor bridge work
 ```
 
 ## What you get
